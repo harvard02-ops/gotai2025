@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2025勇闖台中哇熊勇 🐾</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', 'Microsoft JhengHei', sans-serif;
+      background: linear-gradient(135deg, #fffdf9, #ffeef7);
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      overflow-x: hidden;
+      background-image: url('https://i.imgur.com/yLZzO7O.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    header {
+      background-color: #ffb6c1;
+      color: white;
+      padding: 25px;
+      font-size: 2em;
+      font-weight: bold;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    header img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      background-color: white;
+      border: 3px solid #fff;
+    }
+
+    nav {
+      margin: 20px 0;
+    }
+
+    nav button {
+      background-color: #ffe066;
+      border: none;
+      border-radius: 20px;
+      padding: 12px 25px;
+      margin: 0 10px;
+      cursor: pointer;
+      font-size: 1.1em;
+      transition: 0.3s;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    }
+
+    nav button:hover {
+      background-color: #ffb3c6;
+      transform: scale(1.05);
+    }
+
+    .page {
+      display: none;
+      padding: 20px;
+      animation: fadeIn 0.4s ease-in-out;
+    }
+
+    .active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    .group-card {
+      background-color: white;
+      border-radius: 20px;
+      margin: 10px auto;
+      padding: 15px;
+      max-width: 400px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.2em;
+      border: 3px solid #fff5c2;
+      transition: transform 0.2s;
+    }
+
+    .group-card:hover {
+      transform: scale(1.03);
+    }
+
+    .medal {
+      font-size: 1.6em;
+    }
+
+    .score {
+      background-color: #fff3b0;
+      border-radius: 12px;
+      padding: 5px 12px;
+      min-width: 50px;
+      font-weight: bold;
+    }
+
+    .input-table {
+      margin-top: 20px;
+      border-collapse: collapse;
+      width: 90%;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .input-table th, .input-table td {
+      border: 1px solid #ddd;
+      padding: 10px;
+    }
+
+    .input-table th {
+      background-color: #ffb3c6;
+      color: white;
+    }
+
+    .save-btn {
+      background-color: #ffb3c6;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 1.1em;
+      margin-top: 20px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    }
+
+    .save-btn:hover {
+      background-color: #ffa6c9;
+    }
+
+    #login-area {
+      margin-top: 50px;
+    }
+
+    input[type="password"], input[type="text"], input[type="number"] {
+      padding: 6px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1em;
+    }
+
+    .doggy {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 100px;
+      animation: bounce 2s infinite;
+      z-index: 10;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="https://i.imgur.com/5MGLT7h.png" alt="白色博美">
+    2025勇闖台中哇熊勇 🐾
+  </header>
+
+  <nav>
+    <button onclick="showPage('rankPage')">🏆 學生成績</button>
+    <button onclick="showPage('adminPage')">🧑‍🏫 老師後台</button>
+  </nav>
+
+  <!-- 排名頁面 -->
+  <div id="rankPage" class="page active">
+    <h2>🐶 現在最厲害的小組是誰呢？</h2>
+    <div id="ranking"></div>
+  </div>
+
+  <!-- 後台頁面 -->
+  <div id="adminPage" class="page">
+    <div id="login-area">
+      <p>請輸入密碼進入博美後台：</p>
+      <input type="password" id="adminPassword" placeholder="輸入密碼">
+      <button onclick="checkPassword()">登入</button>
+      <p id="loginMsg" style="color:red;"></p>
+    </div>
+
+    <div id="adminPanel" style="display:none;">
+      <h2>🐾 老師後台（調整組別與分數）</h2>
+      <table class="input-table">
+        <thead>
+          <tr>
+            <th>組別名稱</th>
+            <th>分數</th>
+          </tr>
+        </thead>
+        <tbody id="groupInputs"></tbody>
+      </table>
+      <button class="save-btn" onclick="saveData()">💾 儲存變更</button>
+    </div>
+  </div>
+
+  <img src="https://i.imgur.com/5MGLT7h.png" alt="白博美" class="doggy">
+
+  <script>
+    const defaultGroups = [
+      { name: "第1組", score: 0 },
+      { name: "第2組", score: 0 },
+      { name: "第3組", score: 0 },
+      { name: "第4組", score: 0 },
+      { name: "第5組", score: 0 },
+      { name: "第6組", score: 0 },
+      { name: "第7組", score: 0 },
+      { name: "第8組", score: 0 },
+      { name: "第9組", score: 0 },
+    ];
+
+    let groups = JSON.parse(localStorage.getItem("groupsData")) || defaultGroups;
+
+    function saveToLocal() {
+      localStorage.setItem("groupsData", JSON.stringify(groups));
+    }
+
+    function showPage(pageId) {
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.getElementById(pageId).classList.add("active");
+      if (pageId === 'rankPage') renderRanking();
+    }
+
+    function renderRanking() {
+      const sorted = [...groups].sort((a, b) => b.score - a.score);
+      const container = document.getElementById("ranking");
+      container.innerHTML = "";
+
+      sorted.forEach((g, i) => {
+        const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : "";
+        const div = document.createElement("div");
+        div.className = "group-card";
+        div.innerHTML = `<div>${medal} ${g.name}</div><div class="score">${g.score}</div>`;
+        container.appendChild(div);
+      });
+    }
+
+    renderRanking();
+
+    function checkPassword() {
+      const pwd = document.getElementById("adminPassword").value;
+      if (pwd === "0857") {
+        document.getElementById("login-area").style.display = "none";
+        document.getElementById("adminPanel").style.display = "block";
+        renderAdminTable();
+      } else {
+        document.getElementById("loginMsg").innerText = "❌ 密碼錯誤，再試一次吧！";
+      }
+    }
+
+    function renderAdminTable() {
+      const tbody = document.getElementById("groupInputs");
+      tbody.innerHTML = "";
+      groups.forEach((g, i) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td><input type="text" value="${g.name}" onchange="updateGroupName(${i}, this.value)"></td>
+          <td><input type="number" value="${g.score}" onchange="updateGroupScore(${i}, this.value)"></td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    function updateGroupName(index, value) {
+      groups[index].name = value;
+    }
+
+    function updateGroupScore(index, value) {
+      groups[index].score = parseInt(value);
+    }
+
+    function saveData() {
+      saveToLocal();
+      renderRanking();
+      alert("🐾 分數已更新！快去看看誰變第一名了！");
+    }
+  </script>
+
+</body>
+</html>
